@@ -1,5 +1,6 @@
 (function () {
   const $ = id => document.getElementById(id);
+  const choi = e => { e.classList.remove('hien'); void e.offsetWidth; e.classList.add('hien'); };
   const menu = $('menu'), nav = $('nav');
   menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
   nav.onclick = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', false); };
@@ -12,6 +13,7 @@
   };
   function show(k) {
     $('zone').innerHTML = `<h3>${Z[k][0]}</h3><dl>${Z[k][1].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+    choi($('zone'));
     document.querySelectorAll('.zone').forEach(e => e.classList.toggle('on', e.dataset.z === k));
     document.querySelectorAll('#tabs button').forEach(e => e.setAttribute('aria-pressed', e.dataset.z === k));
   }
@@ -71,6 +73,7 @@
     $('oten').textContent = 'Ô ' + m;
     $('oinfo').innerHTML = [['Loại đất', lo ? LK : kt], THO.includes(m) && ['Nhà ở', 'Xây thô, hoàn thiện mặt ngoài'], lo && (THO.includes(m) ? ['Số căn', lo + ' căn'] : ['Số lô', lo + ' lô']), ['Diện tích ô', vn(dt) + ' m²'], lo && ['Lô phổ biến', kt], md && ['Mật độ xây dựng', md + '%'], ['Tầng cao', (tang || 4) + ' tầng']]
       .filter(Boolean).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    choi($('oinfo'));
     document.querySelectorAll('.o').forEach(e => e.classList.toggle('on', e.dataset.o === m));
     document.querySelectorAll('#codes button').forEach(e => e.setAttribute('aria-pressed', e.dataset.o === m));
   }
@@ -79,6 +82,7 @@
     document.querySelectorAll('#khu button').forEach((e, n) => e.setAttribute('aria-pressed', n === i));
     $('pane').style.maxWidth = k.max + 'px';
     $('pane').innerHTML = `<img src="/images/${k.anh}" width="${k.w}" height="${k.h}" alt="Mặt bằng ${k.ten}" loading="lazy"><svg viewBox="${k.vb}" preserveAspectRatio="none">${k.o.map(o => `<polygon class="o${THO.includes(o[0]) ? ' tho' : ''}" data-o="${o[0]}" points="${o[5]}"><title>Ô ${o[0]}</title></polygon>`).join('')}</svg>`;
+    choi($('pane'));
     $('codes').innerHTML = k.o.map(o => `<button${THO.includes(o[0]) ? ' class="tho"' : ''} data-o="${o[0]}">${o[0]}</button>`).join('');
     $('ghichu').hidden = i !== 2;
     moO(k.o[0][0]);
